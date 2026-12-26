@@ -52,8 +52,11 @@ public class Config {
         Property decompressed_size = config.get("IO", "max_decompressed_size", max_decompressed_size);
         decompressed_size.comment = "The maximum decompressed data size for program imports in bytes (2097152L, default)";
         String max_decompressed_string = decompressed_size.getString();
-        try {max_decompressed_size = Long.parseLong(max_decompressed_string);}
-        catch(NumberFormatException e) {max_decompressed_size = 2097152L;}
+        try {
+            max_decompressed_size = Long.parseLong(max_decompressed_string);
+        } catch (NumberFormatException e) {
+            max_decompressed_size = 2097152L;
+        }
 
         config.save();
     }

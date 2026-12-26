@@ -1,6 +1,5 @@
 package stevesaddons.interfaces;
 
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Base64;
@@ -24,8 +23,6 @@ import stevesaddons.items.ItemSFMDrive;
 import stevesaddons.network.MessageHandler;
 import stevesaddons.network.message.SFMDriveSyncMessage;
 import vswe.stevesfactory.CollisionHelper;
-
-import javax.swing.plaf.basic.ComboPopup;
 
 public class GuiSFMDrive extends GuiScreen {
 
@@ -168,14 +165,14 @@ public class GuiSFMDrive extends GuiScreen {
                 return;
             }
 
-            NBTTagCompound program = CompressedStreamTools.func_152457_a(data, new NBTSizeTracker(Config.max_decompressed_size));
+            NBTTagCompound program = CompressedStreamTools
+                    .func_152457_a(data, new NBTSizeTracker(Config.max_decompressed_size));
             NBTTagCompound driveData = createDriveData(program);
 
             stack.setTagCompound(driveData);
             MessageHandler.INSTANCE.sendToServer(new SFMDriveSyncMessage(driveData, false));
             status = LocalizationHelper.translate("stevesaddons.gui.drive.status.importSuccess");
-        }
-        catch (RuntimeException | IOException e) {
+        } catch (RuntimeException | IOException e) {
             status = LocalizationHelper.translate("stevesaddons.gui.drive.status.importFailed");
         }
     }

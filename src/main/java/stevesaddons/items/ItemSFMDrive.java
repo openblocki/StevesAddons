@@ -90,8 +90,7 @@ public class ItemSFMDrive extends Item {
             manager.readFromNBT((NBTTagCompound) data.copy());
             manager.updateVariables();
             return true;
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             return false;
         }
     }

@@ -13,7 +13,6 @@ import net.minecraft.util.ChatComponentText;
 
 import com.google.common.base.Throwables;
 
-
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
