@@ -12,6 +12,7 @@ import net.minecraft.util.ChatComponentText;
 
 import com.google.common.base.Throwables;
 
+
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
@@ -21,7 +22,6 @@ import stevesaddons.items.ItemSFMDrive;
 import stevesaddons.registry.ItemRegistry;
 
 public class SFMDriveSyncMessage implements IMessage, IMessageHandler<SFMDriveSyncMessage, IMessage> {
-
     private NBTTagCompound driveData;
     private boolean clear;
 
@@ -85,7 +85,8 @@ public class SFMDriveSyncMessage implements IMessage, IMessageHandler<SFMDriveSy
         try {
             ByteArrayOutputStream output = new ByteArrayOutputStream();
             CompressedStreamTools.writeCompressed(data, output);
-            return output.size() <= Config.max_import_size;
+
+            return output.size() <= Config.max_import_size && ItemSFMDrive.canRunProgram(data);
         } catch (IOException e) {
             return false;
         }

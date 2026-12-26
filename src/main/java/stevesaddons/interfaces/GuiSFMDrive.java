@@ -10,6 +10,7 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompressedStreamTools;
+import net.minecraft.nbt.NBTSizeTracker;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.ResourceLocation;
@@ -23,6 +24,8 @@ import stevesaddons.items.ItemSFMDrive;
 import stevesaddons.network.MessageHandler;
 import stevesaddons.network.message.SFMDriveSyncMessage;
 import vswe.stevesfactory.CollisionHelper;
+
+import javax.swing.plaf.basic.ComboPopup;
 
 public class GuiSFMDrive extends GuiScreen {
 
@@ -165,13 +168,14 @@ public class GuiSFMDrive extends GuiScreen {
                 return;
             }
 
-            NBTTagCompound driveData = createDriveData(
-                    CompressedStreamTools.readCompressed(new ByteArrayInputStream(data)));
+            NBTTagCompound program = CompressedStreamTools.func_152457_a(data, new NBTSizeTracker(Config.max_decompressed_size));
+            NBTTagCompound driveData = createDriveData(program);
 
             stack.setTagCompound(driveData);
             MessageHandler.INSTANCE.sendToServer(new SFMDriveSyncMessage(driveData, false));
             status = LocalizationHelper.translate("stevesaddons.gui.drive.status.importSuccess");
-        } catch (IOException | IllegalArgumentException e) {
+        }
+        catch (RuntimeException | IOException e) {
             status = LocalizationHelper.translate("stevesaddons.gui.drive.status.importFailed");
         }
     }
