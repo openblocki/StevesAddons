@@ -96,6 +96,32 @@ public class ItemSFMDrive extends Item {
         }
     }
 
+    public static void setComponents(ItemStack stack, NBTTagList components) {
+        stack.getTagCompound().setTag("Components", components);
+    }
+
+    public static void setVariables(ItemStack stack, NBTTagList variables) {
+        stack.getTagCompound().setTag("Variables", variables);
+    }
+
+    public static void setTimer(ItemStack stack, byte timer) {
+        stack.getTagCompound().setByte("Timer", timer);
+    }
+
+    public static void setAuthor(ItemStack stack, String author) {
+        if (!author.isEmpty()) {
+            stack.getTagCompound().setString("Author", author);
+        }
+    }
+
+    public static void setId(ItemStack stack, String id) {
+        stack.getTagCompound().setString("id", id);
+    }
+
+    public static void setProtocolVersion(ItemStack stack, byte protocolVersion) {
+        stack.getTagCompound().setByte("ProtocolVersion", protocolVersion);
+    }
+
     private static NBTTagCompound correctNBT(TileEntityManager manager, NBTTagCompound tagCompound) {
         tagCompound.setInteger("x", manager.xCoord);
         tagCompound.setInteger("y", manager.yCoord);

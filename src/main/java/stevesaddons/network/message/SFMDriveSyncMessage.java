@@ -7,6 +7,7 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.ChatComponentText;
 
@@ -22,6 +23,14 @@ import stevesaddons.items.ItemSFMDrive;
 import stevesaddons.registry.ItemRegistry;
 
 public class SFMDriveSyncMessage implements IMessage, IMessageHandler<SFMDriveSyncMessage, IMessage> {
+
+    NBTTagList components;
+    NBTTagList variables;
+    Byte timer;
+    String author;
+    String id;
+    Byte protocolVersion;
+
     private NBTTagCompound driveData;
     private boolean clear;
 
@@ -40,6 +49,15 @@ public class SFMDriveSyncMessage implements IMessage, IMessageHandler<SFMDriveSy
             driveData = pb.readNBTTagCompoundFromBuffer();
         } catch (IOException e) {
             throw Throwables.propagate(e);
+        }
+
+        if (driveData != null) {
+            components = driveData.getTagList("Components", 10);
+            variables = driveData.getTagList("Variables", 10);
+            timer = driveData.getByte("Timer");
+            author = driveData.getString("Author");
+            id = driveData.getString("id");
+            protocolVersion = driveData.getByte("ProtocolVersion");
         }
     }
 
@@ -66,7 +84,15 @@ public class SFMDriveSyncMessage implements IMessage, IMessageHandler<SFMDriveSy
                     current.setTagCompound(null);
                     player.inventory.setInventorySlotContents(player.inventory.currentItem, current);
                 } else if (isValidData(message.driveData)) {
-                    current.setTagCompound((NBTTagCompound) message.driveData.copy());
+                    current.setTagCompound(new NBTTagCompound());
+                    current.getTagCompound().setTag("ench", new NBTTagList());
+
+                    ItemSFMDrive.setComponents(current, message.components);
+                    ItemSFMDrive.setVariables(current, message.variables);
+                    ItemSFMDrive.setTimer(current, message.timer);
+                    ItemSFMDrive.setAuthor(current, message.author);
+                    ItemSFMDrive.setId(current, message.id);
+                    ItemSFMDrive.setProtocolVersion(current, message.protocolVersion);
                     player.inventory.setInventorySlotContents(player.inventory.currentItem, current);
                 } else {
                     player.addChatMessage(new ChatComponentText("Drive import rejected : invalid or oversized data"));
